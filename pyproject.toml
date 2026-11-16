@@ -1,0 +1,26 @@
+[project]
+name = "luna-ai-agent"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Vladislav Polyanskii",email = "polyanskij.06@list.ru"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<4.0.0"
+dependencies = [
+    "langgraph>=1.0.1",
+    "langchain>=1.4.9,<2.0.0",
+    "langchain-ollama>=1.1.0,<2.0.0",
+    "pydantic-settings>=2.16.2,<3.0.0",
+    "typer>=0.29.0",
+    "graph_ragu>=0.1.0,<0.2.0",
+]
+
+[tool.poetry]
+packages = [{include = "luna_ai_agent", from = "src"}]
+package-mode = false
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
