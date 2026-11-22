@@ -1,7 +1,7 @@
 from langchain.messages import SystemMessage
 from langgraph.runtime import Runtime
 
-from luna_ai_agent.agent.state import AgentState, AgentContext
+from luna_ai_agent.agent.main_agent.state import AgentState, AgentContext
 
 
 async def llm_call(state: AgentState, runtime: Runtime[AgentContext]):

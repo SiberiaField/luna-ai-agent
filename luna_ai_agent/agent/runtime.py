@@ -15,6 +15,7 @@ class LangGraphAgent(AgentPort):
         llm: BaseChatModel,
         system_prompt: str
     ) -> None:
+        super().__init__()
         self._graph = graph
         self._llm = llm
         self._system_prompt = system_prompt

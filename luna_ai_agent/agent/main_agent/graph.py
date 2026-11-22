@@ -1,8 +1,8 @@
 from langgraph.graph import StateGraph, START
 from langgraph.graph.state import CompiledStateGraph
 
-from luna_ai_agent.agent.state import AgentState, AgentContext
-from luna_ai_agent.agent.nodes import llm_call
+from luna_ai_agent.agent.main_agent.state import AgentState, AgentContext
+from luna_ai_agent.agent.main_agent.nodes import llm_call
 
 
 def build_graph() -> CompiledStateGraph:
