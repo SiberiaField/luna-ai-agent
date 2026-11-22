@@ -12,7 +12,7 @@ class ChatUseCase:
     async def execute(
         self,
         input: ChatInput,
-    ) -> ChatInput:
+    ) -> ChatResult:
         answer = await self._agent.ainvoke(
             message=input["content"],
             user_id=input["user_id"],
