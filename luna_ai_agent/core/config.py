@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -13,11 +15,15 @@ class RAGSettings(BaseSettings):
     embedder_model_name: str = "text-embedding-3-small"
 
 
-class OllamaSettings(BaseSettings):
+class AgentLLMSettings(BaseSettings):
+    # Common settings
+    client_type: Literal["ollama", "openai", "vllm"] = "ollama"
     base_url: str = "http://localhost:11434"
     model: str = "qwen3:14b"
+    # Ollama settings
     temperature: float = 0.2
     timeout: int = 120
+    # TODO: Add support for openai and vllm clients
 
 
 class Settings(BaseSettings):
@@ -27,8 +33,8 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    ollama: OllamaSettings = Field(
-        default_factory=OllamaSettings
+    main_agent_llm: AgentLLMSettings = Field(
+        default_factory=AgentLLMSettings
     )
 
     external_knowlegde: RAGSettings = Field(
