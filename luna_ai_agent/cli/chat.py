@@ -1,7 +1,7 @@
 import typer
 
 from luna_ai_agent.assembly.container import build_container
-from luna_ai_agent.core.config import Settings
+from luna_ai_agent.core.config.settings import Settings
 
 
 settings = Settings()
