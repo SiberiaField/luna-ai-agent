@@ -1,7 +1,7 @@
 from langchain.chat_models import BaseChatModel
 from langchain_ollama import ChatOllama
 
-from luna_ai_agent.core.config import AgentLLMSettings
+from luna_ai_agent.core.config.agent import AgentLLMSettings
 
 
 def create_ollama_chat_model(settings: AgentLLMSettings) -> ChatOllama:
