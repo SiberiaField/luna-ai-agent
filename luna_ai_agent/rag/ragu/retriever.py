@@ -21,7 +21,7 @@ class RAGURetriever(Retriever):
             embedder=embedder
         )
 
-    # TODO: add port between a_search output format and local_search output format
     @override
-    async def local_search(self, query: str):
-        return await self._local_search_engine.a_search(query)
+    async def local_search(self, *, query: str) -> str:
+        local_search_retrieve = await self._local_search_engine.search(query)
+        return local_search_retrieve.to_text()
