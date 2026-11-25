@@ -1,22 +1,31 @@
-from ragu import KnowledgeGraph
+from typing import Tuple
 
-from luna_ai_agent.core.config.rag.llm import RAGLLMSettings
-from luna_ai_agent.core.config.rag.embedder import EmbedderSettings
+from ragu.models.llm import LLMOpenAI
+from ragu.models.embedder import EmbedderOpenAI
+
 from luna_ai_agent.core.config.rag.knowledge_graph import KnowledgeGraphSettings
 
-from luna_ai_agent.rag.ragu.llm import create_ragu_llm
-from luna_ai_agent.rag.ragu.embedder import create_ragu_embedder
-from luna_ai_agent.rag.ragu.storage import build_storage_arguments
 from luna_ai_agent.rag.ragu.retriever import RAGURetriever
+from luna_ai_agent.rag.ragu.knowledge_graph import RAGUKnowledgeGraph
 
 
-def build_ragu_retriver(
-    llm_settings: RAGLLMSettings,
-    embedder_settings: EmbedderSettings,
+def build_ragu_pipeline(
+    llm: LLMOpenAI,
+    embedder: EmbedderOpenAI,
+    embedder_dim: int,
     knowledge_graph_settings: KnowledgeGraphSettings
-) -> RAGURetriever:
-    llm = create_ragu_llm(llm_settings)
-    embedder = create_ragu_embedder(embedder_settings)
-    storage_settings = build_storage_arguments(knowledge_graph_settings, embedding_dim=embedder_settings.dimensions)
-    knowledge_graph = KnowledgeGraph(llm=llm, embedder=embedder, storage_settings=storage_settings)
-    return RAGURetriever(llm, embedder, knowledge_graph)
+) -> Tuple[RAGUKnowledgeGraph, RAGURetriever]:
+    ragu_knowledge_graph = RAGUKnowledgeGraph(
+        llm,
+        embedder,
+        embedder_dim,
+        knowledge_graph_settings
+    )
+
+    ragu_retriever = RAGURetriever(
+        llm,
+        embedder,
+        ragu_knowledge_graph.knowledge_graph
+    )
+
+    return ragu_knowledge_graph, ragu_retriever
