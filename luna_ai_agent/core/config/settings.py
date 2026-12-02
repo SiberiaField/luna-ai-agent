@@ -2,7 +2,7 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from luna_ai_agent.core.config.agent import AgentLLMSettings
-from luna_ai_agent.core.config.rag.knowledge_graph import RAGSettings
+from luna_ai_agent.core.config.rag.rag_settings import RAGSettings
 
 
 class Settings(BaseSettings):

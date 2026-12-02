@@ -2,8 +2,6 @@ from typing import Literal
 from pathlib import Path
 from pydantic import BaseModel, Field
 
-from luna_ai_agent.core.config.rag.llm import RAGLLMSettings
-from luna_ai_agent.core.config.rag.embedder import EmbedderSettings
 from luna_ai_agent.core.config.rag.databases import (
     GraphDatabaseSettings,
     VectorDatabaseSettings,
@@ -52,6 +50,7 @@ class BuilderSettings(BaseModel):
 
 
 class KnowledgeGraphSettings(BaseModel):
+    source_path: Path
     storage_path: Path
 
     language: Literal["russian", "english"] = "russian"
@@ -75,14 +74,3 @@ class KnowledgeGraphSettings(BaseModel):
     builder: BuilderSettings = Field(
         default_factory=BuilderSettings,
     )
-
-
-class RAGSettings(BaseModel):
-    llm: RAGLLMSettings = Field(
-        default_factory=RAGLLMSettings
-    )
-    embedder: EmbedderSettings = Field(
-        default_factory=EmbedderSettings
-    )
-    system: KnowledgeGraphSettings
-    user: KnowledgeGraphSettings
