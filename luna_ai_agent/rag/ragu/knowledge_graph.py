@@ -1,25 +1,30 @@
-from typing import List
+from typing import List, override
 
 from ragu import BuilderArguments, KnowledgeGraph, SimpleChunker
 from ragu.models.llm import LLMOpenAI
 from ragu.models.embedder import EmbedderOpenAI
 from ragu.triplet import TwoStageArtifactsExtractorLLM
 
+from luna_ai_agent.application.ports.knowledge_graph import KnowledgeGraphPort, GraphStatus
 from luna_ai_agent.core.config.rag.knowledge_graph import KnowledgeGraphSettings
 from luna_ai_agent.rag.ragu.storage import build_storage_arguments, configure_ragu_storage_path
+from luna_ai_agent.rag.docs_tools import DocumentParser
 
 
-class RAGUKnowledgeGraph:
+class RAGUKnowledgeGraph(KnowledgeGraphPort):
     def __init__(
         self,
         llm: LLMOpenAI,
         embedder: EmbedderOpenAI,
         embedder_dim: int,
+        document_parser: DocumentParser,
         knowledge_graph_settings: KnowledgeGraphSettings
     ) -> None:
+        super.__init__()
         self._llm = llm
         self._embedder = embedder
         self._settings = knowledge_graph_settings
+        self._document_parser = document_parser
 
         configure_ragu_storage_path(self._settings)
         self._chunker = self._build_chunker()
@@ -82,8 +87,25 @@ class RAGUKnowledgeGraph:
     def knowledge_graph(self) -> KnowledgeGraph:
         return self._knowledge_graph
 
-    async def build_from_documents(self, documents: List[str]) -> None:
+    @property
+    def settings(self) -> KnowledgeGraphSettings:
+        return self._settings
+
+    @override
+    def get_graph_status(self) -> GraphStatus:
+        raise NotImplementedError(
+            """Currently you can't get graph status from RAGU graphs
+            because this method isn't implemented"""
+        )
+
+    @override
+    async def build_from_docs(self, *, documents: List[str]) -> None:
         if not documents:
             raise ValueError("Documents must not be empty.")
 
         await self._knowledge_graph.build_from_docs(documents)
+
+    @override
+    async def build_from_source(self) -> None:
+        documents = self._document_parser.parse_docs(self._settings.source_path)
+        await self.build_from_docs(documents=documents)
